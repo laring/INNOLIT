@@ -20,7 +20,8 @@ export function demoApi():Plugin{return {name:'demo-only-api',configureServer(se
  if(req.url?.endsWith('/image')){res.writeHead(200,{'Content-Type':'image/png','Cache-Control':'no-store'});res.end(picture(String(input.prompt).includes('EXACTLY TEN')));return}
  let content:unknown
  if(req.url?.endsWith('/chat'))return send(res,200,{content:'演示模拟回复：建议采用翻面启动的无声休息牌，便于课间安静使用。'})
- if(input.kind==='planning-inputs')content={inputs:demoInputs}
+ if(input.action==='reproduction-dxf')content={parts:[{name:'底板',material:'PLA',thickness:3,quantity:1,outline:[[0,0],[90,0],[90,60],[0,60]],holes:[{x:10,y:10,diameter:3}]}],notes:'演示部件'}
+ else if(input.kind==='planning-inputs')content={inputs:demoInputs}
  else if(input.kind==='planning')content={sections:planningModules[input.reportKind as keyof typeof planningModules].map(([title])=>({title,body:'演示报告：'+title+'。本段用于验证编辑和导出，不包含真实调研结论。'}))}
  else if(input.action==='image-prompt')content={prompt:'A quiet classroom flip timer, compact rounded rectangular body with matte wood surfaces and a dark green accent. Show the complete product with generous margins and a simple interaction.'}
  else if(input.action==='drawing-parameters')content={recommendations:'外形：90 × 60 × 12 mm；材质：桦木；连接：可拆卸外壳；图幅：A4横版。'}

@@ -1,3 +1,4 @@
+import {ReproductionPanel} from './ReproductionPanel'
 import {PresentationSetPanel} from './PresentationSetPanel'
 import { SketchRegionEditor } from './SketchRegionEditor'
 import { FirmwarePanel, CostPanel } from './ProductionWorkflowPanels'
@@ -221,6 +222,7 @@ export function ProductWorkflowStudio({ projectId, roundNumber, concept, imageSe
       <button type="button" className="studio-button" disabled={pending || !hasModelSettings(modelSettings)} onClick={() => void run(signal => analyzeEngineering(concept, 'structure', modelSettings, signal), components => change({ components: `模型结构建议（${modelSettings.model}，待人工核对）：\n${components}` }), '结构建议已保存，请核对组件与编号。')}>AI 补充组件建议</button>
       {imageActions('exploded', '生成结构爆炸图', heroReady)}{imagePreview('exploded', '结构爆炸图')}
     </>}
+    {active === 'structure' && <ReproductionPanel concept={concept} settings={modelSettings} hero={asset('hero')} exploded={asset('exploded')} ready={heroReady&&current('exploded')} onChange={onChange}/>}
     {active === 'structure' && <details><summary>模具 DFM 与已有工程附件</summary><EngineeringPanel concept={concept} settings={modelSettings} projectId={projectId} heroReady={heroReady} hero={asset('hero')} onEdit={edit} /></details>}
     {active === 'drawings' && <><p>一键生成五张独立图，也可展开单张操作。尺寸与结构需工程核对。</p><button className="studio-button" disabled={pending||!heroReady||!hasModelSettings(modelSettings)} onClick={()=>{
       const source=JSON.stringify([data.assets.hero,workflowContext(concept,'hero')]),heroId=data.assets.hero,previous=data.drawingNotes??''
